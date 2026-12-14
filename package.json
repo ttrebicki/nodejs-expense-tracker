@@ -1,0 +1,21 @@
+{
+  "name": "nodejs-expense-tracker",
+  "version": "1.0.0",
+  "description": "CLI to add, update, delete and summarize expenses stored in a local JSON file",
+  "type": "module",
+  "main": "src/expense-tracker.js",
+  "bin": {
+    "expense-tracker": "./src/expense-tracker.js"
+  },
+  "scripts": {
+    "start": "node src/expense-tracker.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "private": true,
+  "devDependencies": {
+    "@types/node": "^26.6.12"
+  }
+}
