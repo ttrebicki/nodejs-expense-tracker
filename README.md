@@ -29,9 +29,9 @@ Each expense has:
 | Property | Description |
 |---|---|
 | `id` | A unique identifier |
-| `date` | The date the expense was added |
+| `date` | The local date and time the expense was added, with the UTC offset (for example `2026-08-06T12:00:00+02:00`) |
 | `description` | A short description of the expense |
-| `amount` | The amount spent |
+| `amount` | The amount spent, in cents as a whole number (`2050` means $20.50) |
 
 ## Example commands
 
@@ -39,30 +39,33 @@ Each expense has:
 expense-tracker add --description "Lunch" --amount 20
 # Expense added successfully (ID: 1)
 
-expense-tracker add --description "Dinner" --amount 10
+expense-tracker add --description "Dinner" --amount 10.50
 # Expense added successfully (ID: 2)
 
 expense-tracker list
-# ID  Date       Description  Amount
-# 1   2024-08-06  Lunch        $20
-# 2   2024-08-06  Dinner       $10
+# ID | Date       | Description | Amount
+#  1 | 2026-08-06 | Lunch       | $20.00
+#  2 | 2026-08-06 | Dinner      | $10.50
 
 expense-tracker summary
-# Total expenses: $30
+# Total expenses: $30.50
+
+expense-tracker update --id 1 --amount 25
+# Expense updated successfully (ID: 1)
 
 expense-tracker delete --id 2
-# Expense deleted successfully
+# Expense with ID 2 deleted successfully.
 
 expense-tracker summary
-# Total expenses: $20
+# Total expenses: $25.00
 
 expense-tracker summary --month 8
-# Total expenses for August: $20
+# Total expenses for August: $25.00
 ```
 
 ## Requirements
 
-- [Node.js](https://nodejs.org/) **18 or newer** (ES modules, no extra dependencies).
+- [Node.js](https://nodejs.org/) **20 or newer** (ES modules, no extra dependencies).
 
 ```bash
 node -v
@@ -104,4 +107,14 @@ or (after `npm link`):
 expense-tracker <command> [options]
 ```
 
-Implement the logic in `src/expense-tracker.js`.
+| Command | Options |
+|---|---|
+| `add` | `--description` and `--amount` |
+| `update` | `--id`, and at least one of `--description` and `--amount` |
+| `delete` | `--id` |
+| `list` | none |
+| `summary` | `--month` (1-12, optional) |
+
+Each option also has a short form: `-d`, `-a`, `-i` and `-m`. Put a description with spaces in quotes. An amount can have at most two decimal places.
+
+Errors go to stderr. The exit code is `1` for invalid input and `2` for an unexpected error.
